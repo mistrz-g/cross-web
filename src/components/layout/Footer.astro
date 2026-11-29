@@ -1,0 +1,11 @@
+---
+import { company, routes } from '../../data/site';
+---
+
+<footer class="bg-gray-900 text-gray-300">
+  <div class="mx-auto flex max-w-screen-xl flex-col items-center gap-2 px-4 py-6 text-center text-sm sm:flex-row sm:justify-between sm:text-left">
+    <span class="font-semibold text-white">{company.domainDisplay}</span>
+    <span class="opacity-70">{company.copyright}</span>
+    <a href={routes.privacy} title="Privacy policy" class="hover:text-brand-yellow">Privacy policy</a>
+  </div>
+</footer>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/layout/PageHeader.astro';
+import { Image } from 'astro:assets';
+import { img } from '../../lib/images';
+import { technologies } from '../../data/technologies';
+
+const aboutImg = img('about-bar.jpg');
+const teamImg = img('zdjecie-cross.jpg');
+const waterfall = img('classic-approach-waterfall.jpg');
+const kanban = img('agile-approach-kanban.jpg');
+---
+
+<BaseLayout title="About | CROSS" description="Cross Ltd. was established in 1988 — one of the most experienced IT companies in Poland." variant="inner">
+  <PageHeader title="About Us" />
+
+  <!-- Who we are / What we do -->
+  <section class="bg-white py-16">
+    <div class="mx-auto grid max-w-screen-xl grid-cols-1 gap-12 px-4 md:grid-cols-2 md:px-6">
+      <div class="space-y-6">
+        <Image src={aboutImg} alt="Why CROSS?" class="w-full rounded-lg object-cover" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
+        <div>
+          <h2 class="text-2xl font-bold text-brand-blue">Who we are</h2>
+          <p class="mt-4 leading-relaxed text-gray-600">
+            Cross Ltd. was established in 1988. It was founded by a group of enthusiasts - cybernetics, IT and
+            electronics graduates centred around Włodek "Cross" Glinka. The first company headquarters was located in a
+            garage in the Warsaw Mokotów district. Our company history therefore resembles - toutes proportions gardées
+            - the history of development of giants from the Silicon Valley. Nowadays Cross is one of the most
+            experienced IT companies in Poland. We specialize in development and implementation of innovative custom
+            solutions. Our company attracts
+            <a href="https://community.topcoder.com/stat?c=country_avg_rating" target="_blank" rel="noopener noreferrer" class="text-brand-blue underline">top talent from top IT faculties in the world</a>.
+            This creative and highly experienced team of software engineers has skills across multiple programming
+            languages and technologies. This translates to high performance solutions, which enable our clients to
+            succeed. Our customer-centric focus helps us deliver value while creating and nurturing long-term
+            relationships.
+          </p>
+        </div>
+      </div>
+      <div class="space-y-6">
+        <Image src={teamImg} alt="Cross Team" class="w-full rounded-lg object-cover" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
+        <div>
+          <h2 class="text-2xl font-bold text-brand-blue">What we do</h2>
+          <p class="mt-4 leading-relaxed text-gray-600">
+            We help our clients turn their ideas and business needs into smart, one-of-a-kind products. We take
+            advantage of cutting-edge technologies and our decades-long expertise to offer a wide range of services
+            from concept and strategy, to design, implementation and support of custom-made solutions. Besides that you
+            should reach out to us should you be in need of technology consulting, data analysis, system integration or
+            QA and testing. We are highly specialized in competitive, technology- and data- driven industries of
+            Utilities and Banking.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies -->
+  <section class="bg-gray-50 py-16">
+    <div class="mx-auto max-w-screen-xl px-4 md:px-6">
+      <h2 class="text-center text-3xl font-bold uppercase tracking-tight text-gray-900">Technologies</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-gray-600">
+        Some of the technologies we love to apply in order to create solid value for our customers.
+      </p>
+      <div class="mt-10 grid grid-cols-3 gap-6 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+        {
+          technologies.map((tech) => (
+            <div class="flex items-center justify-center rounded-lg bg-white p-4 shadow-sm">
+              <Image src={img(`technologies/${tech}`)} alt={tech.replace(/\.(jpg|png)$/, '')} class="h-12 w-auto object-contain" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery process -->
+  <section class="bg-white py-16">
+    <div class="mx-auto max-w-screen-xl px-4 md:px-6">
+      <h2 class="text-center text-3xl font-bold uppercase tracking-tight text-gray-900">Delivery Process</h2>
+      <p class="mx-auto mt-4 max-w-3xl text-center text-gray-600">
+        We work according to industry best practices with great energy and commitment. Whichever approach is needed, we
+        have the skills and the experience to work independently or integrate seamlessly with you project team to
+        incrementally build a magnificent solution.
+      </p>
+      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <figure class="text-center">
+          <Image src={waterfall} alt="Classic approach waterfall" class="w-full rounded-lg object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
+          <figcaption class="mt-3 text-sm font-medium uppercase tracking-wide text-brand-gray">classic approach Waterfall</figcaption>
+        </figure>
+        <figure class="text-center">
+          <Image src={kanban} alt="Agile approach kanban" class="w-full rounded-lg object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
+          <figcaption class="mt-3 text-sm font-medium uppercase tracking-wide text-brand-gray">Agile approach kanban</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

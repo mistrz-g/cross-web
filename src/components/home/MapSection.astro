@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../../lib/images';
+import { company } from '../../data/site';
+
+const map = img('map.jpg');
+---
+
+<section id="maps" aria-label="Our location">
+  <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" class="block">
+    <Image src={map} alt="CROSS location on the map — 15 Słomińskiego Str., Warsaw" class="h-[320px] w-full object-cover md:h-[420px]" widths={[768, 1280, 1920]} sizes="100vw" />
+  </a>
+</section>

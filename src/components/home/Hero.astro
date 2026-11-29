@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../../lib/images';
+import { routes } from '../../data/site';
+
+// One hero banner (the legacy site randomized across three; we settle on one).
+const bg = img('banners/banner_0.jpg');
+---
+
+<section id="hero" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+  <Image
+    src={bg}
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+    loading="eager"
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+  />
+  <div class="absolute inset-0 bg-black/45"></div>
+
+  <div class="relative z-10 px-6 text-center text-white">
+    <h1 class="text-5xl font-bold uppercase leading-tight tracking-tight sm:text-6xl md:text-7xl">
+      no limit<br /><span class="text-brand-yellow">software</span>
+    </h1>
+    <a
+      href={`${routes.services}#custom-software`}
+      class="mt-8 inline-block rounded bg-brand-yellow px-8 py-3 text-sm font-semibold uppercase tracking-wide text-gray-900 transition-colors hover:bg-brand-yellow-bright"
+    >
+      explore the possibilities
+    </a>
+  </div>
+
+  <a href="#custom-software" aria-label="Scroll down" class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 animate-bounce text-white/80">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+  </a>
+</section>
