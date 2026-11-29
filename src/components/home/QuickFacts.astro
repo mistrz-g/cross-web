@@ -3,30 +3,27 @@ import { Image } from 'astro:assets';
 import { img } from '../../lib/images';
 import { quickFacts } from '../../data/quickFacts';
 import { routes } from '../../data/site';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
 ---
 
-<section id="quick-facts" class="bg-gray-50 py-20">
-  <div class="mx-auto max-w-screen-xl px-4 md:px-6">
-    <h2 class="text-center text-3xl font-bold uppercase tracking-tight text-gray-900">Quick Facts</h2>
+<section id="quick-facts" class="bg-brand-bar py-20 md:py-28">
+  <div class="mx-auto max-w-[1247px] px-6 md:px-10">
+    <SectionHeading kicker="By the numbers" title="Quick Facts" />
 
-    <div class="mt-12 grid grid-cols-2 gap-8 md:grid-cols-5">
+    <div class="mt-14 grid grid-cols-2 gap-6 md:grid-cols-5 md:gap-4">
       {
-        quickFacts.map((fact) => (
-          <div class="flex flex-col items-center text-center">
-            <Image src={img(fact.image)} alt={fact.text} class="h-20 w-20 object-contain" />
-            <span class="mt-4 text-sm font-medium text-gray-700">{fact.text}</span>
+        quickFacts.map((fact, i) => (
+          <div data-reveal style={`--reveal-delay:${i * 70}ms`} class="group flex flex-col items-center rounded-xl bg-white px-4 py-8 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+            <Image src={img(fact.image)} alt="" class="h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <span class="mt-4 text-sm font-semibold leading-snug text-gray-700">{fact.text}</span>
           </div>
         ))
       }
     </div>
 
-    <div class="mt-12 text-center">
-      <a
-        href={routes.about}
-        class="inline-block rounded bg-brand-yellow px-8 py-3 text-sm font-semibold uppercase tracking-wide text-gray-900 transition-colors hover:bg-brand-yellow-bright"
-      >
-        more about Cross
-      </a>
+    <div data-reveal class="mt-12">
+      <Button href={routes.about} variant="primary">more about Cross</Button>
     </div>
   </div>
 </section>

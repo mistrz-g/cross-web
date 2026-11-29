@@ -1,0 +1,38 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline' | 'light';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { href, variant = 'primary', type = 'button', class: extra = '', ...rest } = Astro.props;
+
+// Sharp (zero-radius) yellow buttons match the legacy brand. Dark text on yellow
+// is a deliberate a11y improvement over the original's white-on-yellow.
+const base =
+  'group inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold uppercase tracking-wider transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
+const variants: Record<string, string> = {
+  primary:
+    'bg-brand-yellow text-gray-900 shadow-sm hover:-translate-y-0.5 hover:bg-brand-yellow-bright hover:shadow-md focus-visible:ring-brand-yellow',
+  outline:
+    'border border-current text-brand-blue hover:-translate-y-0.5 hover:bg-brand-blue hover:text-white focus-visible:ring-brand-blue',
+  light:
+    'bg-white text-brand-blue shadow-sm hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-white',
+};
+const cls = `${base} ${variants[variant]} ${extra}`;
+---
+
+{
+  href ? (
+    <a href={href} class={cls} {...rest}>
+      <slot />
+      <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </a>
+  ) : (
+    <button type={type} class={cls} {...rest}>
+      <slot />
+    </button>
+  )
+}

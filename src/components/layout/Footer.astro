@@ -1,11 +1,55 @@
 ---
-import { company, routes } from '../../data/site';
+import { Image } from 'astro:assets';
+import { company, navItems, social, routes } from '../../data/site';
+import { img } from '../../lib/images';
+
+const logoWhite = img('logo_white.png');
 ---
 
-<footer class="bg-gray-900 text-gray-300">
-  <div class="mx-auto flex max-w-screen-xl flex-col items-center gap-2 px-4 py-6 text-center text-sm sm:flex-row sm:justify-between sm:text-left">
-    <span class="font-semibold text-white">{company.domainDisplay}</span>
-    <span class="opacity-70">{company.copyright}</span>
-    <a href={routes.privacy} title="Privacy policy" class="hover:text-brand-yellow">Privacy policy</a>
+<footer class="border-t-2 border-brand-yellow bg-brand-ink text-gray-300">
+  <div class="mx-auto max-w-[1247px] px-6 py-14 md:px-10">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <Image src={logoWhite} alt={company.shortName} class="h-8 w-auto object-contain" />
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-400">
+          Custom software, Big Data &amp; AI and system integration — a stable, family-run software house since 1988.
+        </p>
+      </div>
+
+      <nav aria-label="Footer">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Navigate</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          {navItems.map((item) => <li><a href={item.href} class="text-gray-400 transition-colors hover:text-brand-yellow">{item.title}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Contact</h3>
+        <ul class="mt-4 space-y-2 text-sm text-gray-400">
+          <li>{company.address.street}</li>
+          <li>{company.address.postalCode} {company.address.city}, {company.address.country}</li>
+          <li><a href={`tel:${company.phoneLink}`} class="transition-colors hover:text-brand-yellow">{company.phoneDisplay}</a></li>
+          <li><a href={`mailto:${company.email}`} class="transition-colors hover:text-brand-yellow">{company.email}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Offices</h3>
+        <ul class="mt-4 space-y-2 text-sm text-gray-400">
+          <li>Warsaw, PL</li>
+          <li>Opole, PL</li>
+          <li>Hamburg, DE</li>
+        </ul>
+        <div class="mt-5 flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          {social.map((s) => <a href={s.href} class="transition-colors hover:text-brand-yellow" title={s.tooltip}>{s.name}</a>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-gray-500 sm:flex-row">
+      <span>{company.domainDisplay}</span>
+      <span>{company.copyright}</span>
+      <a href={routes.privacy} class="transition-colors hover:text-brand-yellow">Privacy policy</a>
+    </div>
   </div>
 </footer>

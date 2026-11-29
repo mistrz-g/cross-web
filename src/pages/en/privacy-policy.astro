@@ -58,26 +58,29 @@ const blocks: Block[] = [
 ---
 
 <BaseLayout title="Privacy policy | CROSS" description="CROSS privacy policy." variant="inner">
-  <PageHeader title="Privacy policy" />
+  <PageHeader kicker="Legal" title="Privacy policy" />
 
-  <section class="bg-white py-16">
-    <div class="mx-auto max-w-3xl space-y-10 px-4 md:px-6">
-      {
-        blocks.map((block) => (
-          <div>
-            <h2 class="text-xl font-bold text-brand-blue">{block.heading}</h2>
-            {block.body && <p class="mt-3 leading-relaxed text-gray-600">{block.body}</p>}
-            {block.bullets && (
-              <ul class="mt-3 list-disc space-y-1 pl-6 text-gray-600">
-                {block.bullets.map((b) => (
-                  <li>{b}</li>
-                ))}
-              </ul>
-            )}
-            {block.after && <p class="mt-3 leading-relaxed text-gray-600">{block.after}</p>}
-          </div>
-        ))
-      }
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-3xl px-6 md:px-10">
+      <p class="mb-10 text-sm text-gray-400">Last updated: January 2026</p>
+      <div class="space-y-10">
+        {
+          blocks.map((block) => (
+            <div data-reveal>
+              <h2 class="text-xl font-semibold text-brand-blue">{block.heading}</h2>
+              {block.body && <p class="mt-3 leading-relaxed text-gray-600">{block.body}</p>}
+              {block.bullets && (
+                <ul class="mt-3 list-disc space-y-1 pl-6 text-gray-600 marker:text-brand-yellow">
+                  {block.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {block.after && <p class="mt-3 leading-relaxed text-gray-600">{block.after}</p>}
+            </div>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>

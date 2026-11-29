@@ -79,5 +79,48 @@ const orgSchema = {
       <slot />
     </main>
     <Footer />
+
+    <script>
+      // Reveal [data-reveal] elements as they scroll into view, with multiple
+      // fallbacks so content can never stay permanently hidden.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = Array.from(document.querySelectorAll('[data-reveal]'));
+      const show = (el: Element) => el.classList.add('is-visible');
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(show);
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                show(e.target);
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((el) => io.observe(el));
+
+        // Fallback: reveal anything within ~1.3 viewports on load/scroll/resize,
+        // in case the observer misses fast or programmatic scrolls.
+        const sweep = () => {
+          const limit = window.innerHeight * 1.3;
+          els.forEach((el) => {
+            if (el.classList.contains('is-visible')) return;
+            if (el.getBoundingClientRect().top < limit) {
+              show(el);
+              io.unobserve(el);
+            }
+          });
+        };
+        sweep();
+        window.addEventListener('scroll', sweep, { passive: true });
+        window.addEventListener('resize', sweep, { passive: true });
+        // Last-resort safety net: nothing stays hidden beyond this.
+        setTimeout(() => els.forEach(show), 4000);
+      }
+    </script>
   </body>
 </html>

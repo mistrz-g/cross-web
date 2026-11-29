@@ -7,159 +7,136 @@ interface Props {
   variant?: 'home' | 'inner';
 }
 const { variant = 'inner' } = Astro.props;
+const isHome = variant === 'home';
 
 const logoWhite = img('logo_white.png');
 const logoBlue = img('logo_blue.png');
+const menuImage = img('menu-image.jpg');
 ---
 
 <header
   id="site-header"
   data-variant={variant}
   class:list={[
-    'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-    variant === 'home'
-      ? 'bg-transparent data-[scrolled=true]:bg-white data-[scrolled=true]:shadow-md'
-      : 'bg-white shadow-md',
+    'group/hdr fixed inset-x-0 top-0 z-50 transition-all duration-300',
+    isHome
+      ? 'bg-transparent data-[scrolled=true]:bg-white/95 data-[scrolled=true]:shadow-[0_2px_20px_-6px_rgba(10,14,52,0.25)] data-[scrolled=true]:backdrop-blur'
+      : 'border-b border-gray-100 bg-white/95 shadow-[0_2px_20px_-10px_rgba(10,14,52,0.2)] backdrop-blur',
   ]}
 >
-  <div class="mx-auto flex max-w-screen-xl items-center justify-between px-4 py-3 md:px-6">
-    <!-- Logo -->
-    <a href={routes.home} class="relative block h-9 w-[120px] shrink-0" aria-label={company.shortName}>
-      <Image
-        src={logoWhite}
-        alt={company.shortName}
-        class:list={[
-          'absolute inset-0 h-full w-auto object-contain transition-opacity duration-300',
-          variant === 'home' ? 'opacity-100 group-data-[scrolled=true]:opacity-0' : 'opacity-0',
-        ]}
-        data-logo="white"
-        loading="eager"
-      />
+  <div class="mx-auto flex max-w-[1247px] items-center justify-between px-5 py-4 transition-all duration-300 group-data-[scrolled=true]/hdr:py-3 md:px-8">
+    <!-- Hamburger (left, as in the original) -->
+    <button id="menu-open" type="button" aria-label="Open menu" aria-controls="overlay-menu" aria-expanded="false" class="flex flex-col gap-1.5 p-1">
+      {
+        [0, 1, 2].map(() => (
+          <span
+            class:list={[
+              'block h-0.5 w-7 rounded-full transition-colors duration-300',
+              isHome ? 'bg-white group-data-[scrolled=true]/hdr:bg-brand-blue' : 'bg-brand-blue',
+            ]}
+          />
+        ))
+      }
+    </button>
+
+    <!-- Logo (right) -->
+    <a href={routes.home} class="relative block h-8 w-[118px] shrink-0 md:h-9" aria-label={company.shortName}>
+      {
+        isHome && (
+          <Image src={logoWhite} alt={company.shortName} class="absolute inset-0 h-full w-auto object-contain transition-opacity duration-300 group-data-[scrolled=true]/hdr:opacity-0" loading="eager" />
+        )
+      }
       <Image
         src={logoBlue}
         alt={company.shortName}
-        class:list={[
-          'absolute inset-0 h-full w-auto object-contain transition-opacity duration-300',
-          variant === 'home' ? 'opacity-0' : 'opacity-100',
-        ]}
-        data-logo="blue"
+        class:list={['absolute inset-0 h-full w-auto object-contain transition-opacity duration-300', isHome ? 'opacity-0 group-data-[scrolled=true]/hdr:opacity-100' : 'opacity-100']}
         loading="eager"
       />
     </a>
-
-    <!-- Desktop nav -->
-    <nav class="hidden items-center gap-7 lg:flex">
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            data-navlink
-            class:list={[
-              'group/navlink flex flex-col text-sm font-medium leading-tight transition-colors',
-              variant === 'home'
-                ? 'text-white data-[scrolled=true]:text-gray-700 hover:data-[scrolled=true]:text-brand-blue hover:text-brand-yellow'
-                : 'text-gray-700 hover:text-brand-blue',
-            ]}
-          >
-            <span>{item.title}</span>
-            <span class="text-[11px] font-light opacity-70">{item.subtitle}</span>
-          </a>
-        ))
-      }
-    </nav>
-
-    <!-- Hamburger (mobile) -->
-    <button
-      id="menu-open"
-      type="button"
-      aria-label="Open menu"
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-      class="lg:hidden"
-    >
-      <span
-        class:list={[
-          'block h-0.5 w-7 rounded transition-colors',
-          variant === 'home' ? 'bg-white data-[scrolled=true]:bg-brand-blue' : 'bg-brand-blue',
-        ]}
-        data-bar
-      ></span>
-      <span
-        class:list={[
-          'mt-1.5 block h-0.5 w-7 rounded transition-colors',
-          variant === 'home' ? 'bg-white data-[scrolled=true]:bg-brand-blue' : 'bg-brand-blue',
-        ]}
-        data-bar
-      ></span>
-      <span
-        class:list={[
-          'mt-1.5 block h-0.5 w-7 rounded transition-colors',
-          variant === 'home' ? 'bg-white data-[scrolled=true]:bg-brand-blue' : 'bg-brand-blue',
-        ]}
-        data-bar
-      ></span>
-    </button>
   </div>
 </header>
 
-<!-- Full-screen mobile overlay menu -->
-<div
-  id="mobile-menu"
-  class="fixed inset-0 z-[60] flex translate-x-full flex-col bg-brand-blue text-white transition-transform duration-300 ease-in-out"
-  aria-hidden="true"
->
-  <div class="flex items-center justify-between px-5 py-4">
-    <span class="text-lg font-semibold">{company.shortName}</span>
-    <button id="menu-close" type="button" aria-label="Close menu" class="text-3xl leading-none">&times;</button>
-  </div>
-  <nav class="flex flex-1 flex-col justify-center gap-5 px-8">
-    {
-      navItems.map((item) => (
-        <a href={item.href} class="group flex flex-col" data-menu-link>
-          <span class="text-2xl font-semibold transition-colors group-hover:text-brand-yellow">{item.title}</span>
-          <span class="text-sm font-light opacity-70">{item.subtitle}</span>
-        </a>
-      ))
-    }
-  </nav>
-  <div class="space-y-1 px-8 py-6 text-sm">
-    <a href={`tel:${company.phoneLink}`} class="block hover:text-brand-yellow">phone: {company.phoneDisplay}</a>
-    <a href={`mailto:${company.email}`} class="block hover:text-brand-yellow">email: {company.email}</a>
-    <div class="mt-3 flex gap-4 text-xs uppercase tracking-wide opacity-80">
-      {social.map((s) => <a href={s.href} class="hover:text-brand-yellow">{s.name}</a>)}
+<!-- Full-screen overlay menu -->
+<div id="overlay-menu" class="invisible fixed inset-0 z-[60] overflow-y-auto bg-white opacity-0 transition-all duration-300 ease-out" aria-hidden="true">
+  <button id="menu-close" type="button" aria-label="Close menu" class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center text-brand-blue transition-transform hover:rotate-90 md:right-8 md:top-8">
+    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+
+  <div class="mx-auto flex min-h-full max-w-[1247px] flex-col gap-10 px-6 py-20 md:flex-row md:items-center md:gap-16 md:px-10 md:py-24">
+    <!-- Brand panel (desktop) -->
+    <div class="hidden shrink-0 md:block md:basis-[38%]">
+      <p class="text-2xl font-medium uppercase tracking-wide text-brand-blue">custom</p>
+      <p class="text-5xl font-bold uppercase leading-none tracking-tight text-brand-blue">software</p>
+      <Image src={menuImage} alt="" class="mt-6 w-full max-w-sm object-contain" />
+    </div>
+
+    <!-- Nav + contact -->
+    <div class="flex w-full flex-col gap-10">
+      <nav class="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+        {
+          navItems.map((item, i) => (
+            <a href={item.href} data-menu-link style={`--reveal-delay:${i * 45}ms`} class="menu-item group/mi flex flex-col border-b border-transparent pb-3 transition-all hover:border-brand-yellow">
+              <span class="text-2xl font-medium uppercase tracking-wide text-gray-900 transition-colors group-hover/mi:text-brand-blue md:text-[1.7rem]">{item.title}</span>
+              <span class="text-sm font-light text-brand-gray">{item.subtitle}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex flex-col gap-6 border-t border-gray-100 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1 text-brand-blue">
+          <a href={`tel:${company.phoneLink}`} class="block font-medium hover:text-brand-blue-bright">phone: {company.phoneDisplay}</a>
+          <a href={`mailto:${company.email}`} class="block font-medium hover:text-brand-blue-bright">email: {company.email}</a>
+        </div>
+        <div class="flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          {social.map((s) => <a href={s.href} class="transition-colors hover:text-brand-blue" title={s.tooltip}>{s.name}</a>)}
+        </div>
+      </div>
     </div>
   </div>
 </div>
+
+<style>
+  #overlay-menu.is-open {
+    visibility: visible;
+    opacity: 1;
+  }
+  #overlay-menu .menu-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out, border-color 0.2s;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  #overlay-menu.is-open .menu-item {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #overlay-menu,
+    #overlay-menu .menu-item {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
 
 <script>
   const header = document.getElementById('site-header');
   const openBtn = document.getElementById('menu-open');
   const closeBtn = document.getElementById('menu-close');
-  const menu = document.getElementById('mobile-menu');
+  const menu = document.getElementById('overlay-menu');
 
-  // Scroll-state toggling for the homepage transparent header.
   if (header && header.dataset.variant === 'home') {
-    const setScrolled = () => {
-      const scrolled = window.scrollY > 40;
-      header.dataset.scrolled = String(scrolled);
-      header.querySelectorAll('[data-navlink],[data-bar]').forEach((el) => {
-        (el as HTMLElement).dataset.scrolled = String(scrolled);
-      });
-      const white = header.querySelector('[data-logo="white"]') as HTMLElement | null;
-      const blue = header.querySelector('[data-logo="blue"]') as HTMLElement | null;
-      if (white && blue) {
-        white.style.opacity = scrolled ? '0' : '1';
-        blue.style.opacity = scrolled ? '1' : '0';
-      }
+    const onScroll = () => {
+      header.dataset.scrolled = String(window.scrollY > 40);
     };
-    setScrolled();
-    window.addEventListener('scroll', setScrolled, { passive: true });
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // Mobile menu open/close.
   const toggleMenu = (open: boolean) => {
     if (!menu) return;
-    menu.classList.toggle('translate-x-full', !open);
+    menu.classList.toggle('is-open', open);
     menu.setAttribute('aria-hidden', String(!open));
     openBtn?.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
@@ -167,4 +144,7 @@ const logoBlue = img('logo_blue.png');
   openBtn?.addEventListener('click', () => toggleMenu(true));
   closeBtn?.addEventListener('click', () => toggleMenu(false));
   menu?.querySelectorAll('[data-menu-link]').forEach((l) => l.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleMenu(false);
+  });
 </script>

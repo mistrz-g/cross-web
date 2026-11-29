@@ -1,0 +1,25 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  align?: 'left' | 'center';
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { kicker, title, align = 'left', tone = 'dark', class: extra = '' } = Astro.props;
+
+const alignCls = align === 'center' ? 'items-center text-center' : 'items-start text-left';
+const titleColor = tone === 'light' ? 'text-white' : 'text-brand-blue';
+const kickerColor = tone === 'light' ? 'text-brand-yellow' : 'text-brand-yellow';
+---
+
+<div data-reveal class:list={['flex flex-col', alignCls, extra]}>
+  {kicker && (
+    <span class:list={['mb-3 text-xs font-semibold uppercase tracking-[0.25em]', kickerColor]}>{kicker}</span>
+  )}
+  <h2 class:list={['text-3xl font-semibold uppercase leading-tight tracking-wide md:text-4xl lg:text-[2.75rem]', titleColor]}>
+    {title}
+  </h2>
+  <span class="mt-5 h-1 w-14 rounded-full bg-brand-yellow"></span>
+</div>

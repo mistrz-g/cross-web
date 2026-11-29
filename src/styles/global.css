@@ -1,54 +1,32 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Self-hosted Montserrat (carried over from the legacy site, woff2 + woff).
-   Legacy named each weight as its own family; here we map them to real
-   font-weight values of one "Montserrat" family.
+   Self-hosted Montserrat (woff2 + woff). Legacy named each weight as its own
+   family; here they map to real font-weight values of one "Montserrat" family.
 --------------------------------------------------------------------------- */
 @font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("/fonts/montserrat-light-webfont.woff2") format("woff2"),
-       url("/fonts/montserrat-light-webfont.woff") format("woff");
+  font-family: "Montserrat"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url("/fonts/montserrat-light-webfont.woff2") format("woff2"), url("/fonts/montserrat-light-webfont.woff") format("woff");
 }
 @font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/montserrat-regular-webfont.woff2") format("woff2"),
-       url("/fonts/montserrat-regular-webfont.woff") format("woff");
+  font-family: "Montserrat"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/montserrat-regular-webfont.woff2") format("woff2"), url("/fonts/montserrat-regular-webfont.woff") format("woff");
 }
 @font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/montserrat-medium-webfont.woff2") format("woff2"),
-       url("/fonts/montserrat-medium-webfont.woff") format("woff");
+  font-family: "Montserrat"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/fonts/montserrat-medium-webfont.woff2") format("woff2"), url("/fonts/montserrat-medium-webfont.woff") format("woff");
 }
 @font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/montserrat-semibold-webfont.woff2") format("woff2"),
-       url("/fonts/montserrat-semibold-webfont.woff") format("woff");
+  font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/montserrat-semibold-webfont.woff2") format("woff2"), url("/fonts/montserrat-semibold-webfont.woff") format("woff");
 }
 @font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/montserrat-bold-webfont.woff2") format("woff2"),
-       url("/fonts/montserrat-bold-webfont.woff") format("woff");
+  font-family: "Montserrat"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/montserrat-bold-webfont.woff2") format("woff2"), url("/fonts/montserrat-bold-webfont.woff") format("woff");
 }
 
 /* ---------------------------------------------------------------------------
-   Brand tokens (from legacy scss/base/_colors.scss) exposed as Tailwind theme
-   variables, so utilities like text-brand-blue / bg-brand-yellow work.
+   Brand tokens (from legacy scss/base/_colors.scss).
 --------------------------------------------------------------------------- */
 @theme {
   --color-brand-blue: #006fba;
@@ -57,20 +35,54 @@
   --color-brand-yellow-bright: #febe10;
   --color-brand-gray: #8a8c8f;
   --color-brand-gray-light: #d8d7d7;
+  --color-brand-bar: #f3f3f4;
+  --color-brand-ink: #0a0e34;
   --color-brand-red: #ce0156;
 
   --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 4px 20px -4px rgba(10, 14, 52, 0.1);
+  --shadow-card-hover: 0 14px 34px -8px rgba(0, 111, 186, 0.28);
 }
 
 /* Base defaults */
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  -webkit-font-smoothing: antialiased;
 }
 body {
-  color: #333;
+  color: #1b2130;
   background: #fff;
+}
+::selection {
+  background: var(--color-brand-yellow);
+  color: #1b2130;
+}
+
+/* Scroll-reveal motion — toggled by the IntersectionObserver in BaseLayout. */
+@layer utilities {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

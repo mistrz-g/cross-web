@@ -12,59 +12,67 @@ const kanban = img('agile-approach-kanban.jpg');
 ---
 
 <BaseLayout title="About | CROSS" description="Cross Ltd. was established in 1988 — one of the most experienced IT companies in Poland." variant="inner">
-  <PageHeader title="About Us" />
+  <PageHeader kicker="Who we are" title="About Us" />
 
-  <!-- Who we are / What we do -->
-  <section class="bg-white py-16">
-    <div class="mx-auto grid max-w-screen-xl grid-cols-1 gap-12 px-4 md:grid-cols-2 md:px-6">
-      <div class="space-y-6">
-        <Image src={aboutImg} alt="Why CROSS?" class="w-full rounded-lg object-cover" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
-        <div>
-          <h2 class="text-2xl font-bold text-brand-blue">Who we are</h2>
-          <p class="mt-4 leading-relaxed text-gray-600">
-            Cross Ltd. was established in 1988. It was founded by a group of enthusiasts - cybernetics, IT and
-            electronics graduates centred around Włodek "Cross" Glinka. The first company headquarters was located in a
-            garage in the Warsaw Mokotów district. Our company history therefore resembles - toutes proportions gardées
-            - the history of development of giants from the Silicon Valley. Nowadays Cross is one of the most
-            experienced IT companies in Poland. We specialize in development and implementation of innovative custom
-            solutions. Our company attracts
-            <a href="https://community.topcoder.com/stat?c=country_avg_rating" target="_blank" rel="noopener noreferrer" class="text-brand-blue underline">top talent from top IT faculties in the world</a>.
-            This creative and highly experienced team of software engineers has skills across multiple programming
-            languages and technologies. This translates to high performance solutions, which enable our clients to
-            succeed. Our customer-centric focus helps us deliver value while creating and nurturing long-term
-            relationships.
-          </p>
-        </div>
+  <!-- Who we are -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="mx-auto grid max-w-[1247px] grid-cols-1 items-center gap-12 px-6 md:grid-cols-2 md:px-10">
+      <div data-reveal class="flex items-center justify-center rounded-xl bg-brand-bar p-8">
+        <Image src={aboutImg} alt="Why CROSS? — our strengths" class="max-h-[460px] w-auto object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
-      <div class="space-y-6">
-        <Image src={teamImg} alt="Cross Team" class="w-full rounded-lg object-cover" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
-        <div>
-          <h2 class="text-2xl font-bold text-brand-blue">What we do</h2>
-          <p class="mt-4 leading-relaxed text-gray-600">
-            We help our clients turn their ideas and business needs into smart, one-of-a-kind products. We take
-            advantage of cutting-edge technologies and our decades-long expertise to offer a wide range of services
-            from concept and strategy, to design, implementation and support of custom-made solutions. Besides that you
-            should reach out to us should you be in need of technology consulting, data analysis, system integration or
-            QA and testing. We are highly specialized in competitive, technology- and data- driven industries of
-            Utilities and Banking.
-          </p>
-        </div>
+      <div data-reveal>
+        <h2 class="text-2xl font-semibold uppercase tracking-wide text-brand-blue-bright">Who we are</h2>
+        <span class="mt-4 block h-1 w-12 rounded-full bg-brand-yellow"></span>
+        <p class="mt-6 leading-relaxed text-gray-600">
+          Cross Ltd. was established in 1988. It was founded by a group of enthusiasts - cybernetics, IT and
+          electronics graduates centred around Włodek "Cross" Glinka. The first company headquarters was located in a
+          garage in the Warsaw Mokotów district. Our company history therefore resembles - toutes proportions gardées -
+          the history of development of giants from the Silicon Valley. Nowadays Cross is one of the most experienced IT
+          companies in Poland. We specialize in development and implementation of innovative custom solutions. Our
+          company attracts
+          <a href="https://community.topcoder.com/stat?c=country_avg_rating" target="_blank" rel="noopener noreferrer" class="font-medium text-brand-blue underline decoration-brand-yellow underline-offset-2">top talent from top IT faculties in the world</a>.
+          This creative and highly experienced team of software engineers has skills across multiple programming
+          languages and technologies. This translates to high performance solutions, which enable our clients to
+          succeed. Our customer-centric focus helps us deliver value while creating and nurturing long-term
+          relationships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="bg-brand-bar py-16 md:py-24">
+    <div class="mx-auto grid max-w-[1247px] grid-cols-1 items-center gap-12 px-6 md:grid-cols-2 md:px-10">
+      <div data-reveal class="order-2 md:order-1">
+        <h2 class="text-2xl font-semibold uppercase tracking-wide text-brand-blue-bright">What we do</h2>
+        <span class="mt-4 block h-1 w-12 rounded-full bg-brand-yellow"></span>
+        <p class="mt-6 leading-relaxed text-gray-600">
+          We help our clients turn their ideas and business needs into smart, one-of-a-kind products. We take advantage
+          of cutting-edge technologies and our decades-long expertise to offer a wide range of services from concept and
+          strategy, to design, implementation and support of custom-made solutions. Besides that you should reach out to
+          us should you be in need of technology consulting, data analysis, system integration or QA and testing. We are
+          highly specialized in competitive, technology- and data- driven industries of Utilities and Banking.
+        </p>
+      </div>
+      <div data-reveal class="order-1 flex items-end justify-center md:order-2">
+        <Image src={teamImg} alt="The Cross team" class="max-h-[440px] w-auto object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
     </div>
   </section>
 
   <!-- Technologies -->
-  <section class="bg-gray-50 py-16">
-    <div class="mx-auto max-w-screen-xl px-4 md:px-6">
-      <h2 class="text-center text-3xl font-bold uppercase tracking-tight text-gray-900">Technologies</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-center text-gray-600">
+  <section class="bg-white py-16 md:py-24">
+    <div class="mx-auto max-w-[1247px] px-6 md:px-10">
+      <h2 data-reveal class="text-center text-3xl font-semibold uppercase tracking-wide text-brand-blue md:text-4xl">Technologies</h2>
+      <span data-reveal class="mx-auto mt-5 block h-1 w-14 rounded-full bg-brand-yellow"></span>
+      <p data-reveal class="mx-auto mt-6 max-w-2xl text-center text-gray-600">
         Some of the technologies we love to apply in order to create solid value for our customers.
       </p>
-      <div class="mt-10 grid grid-cols-3 gap-6 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+      <div class="mt-12 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
         {
-          technologies.map((tech) => (
-            <div class="flex items-center justify-center rounded-lg bg-white p-4 shadow-sm">
-              <Image src={img(`technologies/${tech}`)} alt={tech.replace(/\.(jpg|png)$/, '')} class="h-12 w-auto object-contain" />
+          technologies.map((tech, i) => (
+            <div data-reveal style={`--reveal-delay:${(i % 8) * 40}ms`} class="flex items-center justify-center rounded-lg border border-gray-100 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card">
+              <Image src={img(`technologies/${tech}`)} alt={tech.replace(/\.(jpg|png)$/, '')} class="h-11 w-auto object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0" />
             </div>
           ))
         }
@@ -73,22 +81,27 @@ const kanban = img('agile-approach-kanban.jpg');
   </section>
 
   <!-- Delivery process -->
-  <section class="bg-white py-16">
-    <div class="mx-auto max-w-screen-xl px-4 md:px-6">
-      <h2 class="text-center text-3xl font-bold uppercase tracking-tight text-gray-900">Delivery Process</h2>
-      <p class="mx-auto mt-4 max-w-3xl text-center text-gray-600">
+  <section class="bg-brand-bar py-16 md:py-24">
+    <div class="mx-auto max-w-[1247px] px-6 md:px-10">
+      <h2 data-reveal class="text-center text-3xl font-semibold uppercase tracking-wide text-brand-blue md:text-4xl">Delivery Process</h2>
+      <span data-reveal class="mx-auto mt-5 block h-1 w-14 rounded-full bg-brand-yellow"></span>
+      <p data-reveal class="mx-auto mt-6 max-w-3xl text-center text-gray-600">
         We work according to industry best practices with great energy and commitment. Whichever approach is needed, we
         have the skills and the experience to work independently or integrate seamlessly with you project team to
         incrementally build a magnificent solution.
       </p>
-      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-        <figure class="text-center">
-          <Image src={waterfall} alt="Classic approach waterfall" class="w-full rounded-lg object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
-          <figcaption class="mt-3 text-sm font-medium uppercase tracking-wide text-brand-gray">classic approach Waterfall</figcaption>
+      <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <figure data-reveal class="text-center">
+          <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-card">
+            <Image src={waterfall} alt="Classic approach waterfall" class="w-full rounded-lg object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
+          </div>
+          <figcaption class="mt-4 text-sm font-semibold uppercase tracking-wider text-brand-gray">classic approach Waterfall</figcaption>
         </figure>
-        <figure class="text-center">
-          <Image src={kanban} alt="Agile approach kanban" class="w-full rounded-lg object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
-          <figcaption class="mt-3 text-sm font-medium uppercase tracking-wide text-brand-gray">Agile approach kanban</figcaption>
+        <figure data-reveal style="--reveal-delay:90ms" class="text-center">
+          <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-card">
+            <Image src={kanban} alt="Agile approach kanban" class="w-full rounded-lg object-contain" widths={[400, 700]} sizes="(max-width: 768px) 100vw, 50vw" />
+          </div>
+          <figcaption class="mt-4 text-sm font-semibold uppercase tracking-wider text-brand-gray">Agile approach kanban</figcaption>
         </figure>
       </div>
     </div>
