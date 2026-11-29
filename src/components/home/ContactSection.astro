@@ -25,7 +25,7 @@ const bg = img('contact-form-bg.jpg');
   <!-- Address blocks -->
   <div class="bg-white py-16 md:py-20">
     <div class="mx-auto grid max-w-[1247px] grid-cols-1 gap-8 px-6 md:grid-cols-2 md:px-10">
-      <div data-reveal class="rounded-xl border-t-2 border-brand-yellow bg-brand-bar p-8">
+      <div data-reveal class="flex flex-col rounded-xl border-t-2 border-brand-yellow bg-brand-bar p-8">
         <h3 class="text-sm font-bold uppercase tracking-wider text-brand-blue">Headquarters</h3>
         <address class="mt-4 space-y-1 not-italic text-gray-700">
           <p>{company.address.street}</p>
@@ -37,13 +37,16 @@ const bg = img('contact-form-bg.jpg');
             email: <a href={`mailto:${company.email}`} class="text-brand-blue hover:underline">{company.email}</a>
           </p>
         </address>
+        <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-brand-blue hover:underline">Open in Google Maps →</a>
       </div>
-      <div data-reveal style="--reveal-delay:90ms" class="rounded-xl border-t-2 border-brand-yellow bg-brand-bar p-8">
+      <div data-reveal style="--reveal-delay:90ms" class="flex flex-col rounded-xl border-t-2 border-brand-yellow bg-brand-bar p-8">
         <h3 class="text-sm font-bold uppercase tracking-wider text-brand-blue">Offices</h3>
-        <ul class="mt-4 space-y-2 text-gray-700">
-          <li>Opole, PL</li>
-          <li>Hamburg, DE</li>
+        <ul class="mt-4 space-y-3 text-gray-700">
+          <li><span class="font-medium">Warsaw, PL</span> <span class="text-gray-500">— Headquarters &amp; delivery</span></li>
+          <li><span class="font-medium">Opole, PL</span> <span class="text-gray-500">— Engineering</span></li>
+          <li><span class="font-medium">Hamburg, DE</span> <span class="text-gray-500">— DACH &amp; client services</span></li>
         </ul>
+        <a href={`mailto:${company.email}`} class="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-brand-blue hover:underline">Work with us →</a>
       </div>
     </div>
   </div>

@@ -4,6 +4,12 @@ import { company, navItems, social, routes } from '../../data/site';
 import { img } from '../../lib/images';
 
 const logoWhite = img('logo_white.png');
+
+const current = Astro.url.pathname.replace(/\/+$/, '') + '/';
+const isActive = (href: string) => {
+  const base = href.split('#')[0].replace(/\/+$/, '') + '/';
+  return !href.includes('#') && base === current;
+};
 ---
 
 <footer class="border-t-2 border-brand-yellow bg-brand-ink text-gray-300">
@@ -19,7 +25,7 @@ const logoWhite = img('logo_white.png');
       <nav aria-label="Footer">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Navigate</h3>
         <ul class="mt-4 space-y-2 text-sm">
-          {navItems.map((item) => <li><a href={item.href} class="text-gray-400 transition-colors hover:text-brand-yellow">{item.title}</a></li>)}
+          {navItems.map((item) => <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class:list={['transition-colors hover:text-brand-yellow', isActive(item.href) ? 'text-brand-yellow' : 'text-gray-400']}>{item.title}</a></li>)}
         </ul>
       </nav>
 
@@ -40,13 +46,13 @@ const logoWhite = img('logo_white.png');
           <li>Opole, PL</li>
           <li>Hamburg, DE</li>
         </ul>
-        <div class="mt-5 flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+        <div class="mt-5 flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
           {social.map((s) => <a href={s.href} class="transition-colors hover:text-brand-yellow" title={s.tooltip}>{s.name}</a>)}
         </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-gray-500 sm:flex-row">
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-gray-400 sm:flex-row">
       <span>{company.domainDisplay}</span>
       <span>{company.copyright}</span>
       <a href={routes.privacy} class="transition-colors hover:text-brand-yellow">Privacy policy</a>

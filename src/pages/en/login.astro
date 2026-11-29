@@ -13,17 +13,17 @@ import { company } from '../../data/site';
       <!-- Form -->
       <div class="order-2 md:order-1">
         <form id="login-form" class="space-y-5 rounded-xl border-t-2 border-brand-yellow bg-white p-8 shadow-card" novalidate>
-          <p id="login-error" class="hidden rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-brand-red">
+          <p id="login-error" role="alert" class="hidden rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-brand-red">
             Wrong credentials. Please contact the admin.
           </p>
 
           <div>
             <label for="login" class="mb-1 block text-sm font-medium text-gray-700">Login</label>
-            <input id="login" name="login" type="text" autocomplete="username" class="w-full rounded border border-gray-300 px-4 py-2.5 outline-none transition-colors focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" />
+            <input id="login" name="login" type="text" autocomplete="username" aria-describedby="login-error" class="w-full rounded border border-gray-300 px-4 py-2.5 outline-none transition-colors focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" />
           </div>
           <div>
             <label for="password" class="mb-1 block text-sm font-medium text-gray-700">Password</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" class="w-full rounded border border-gray-300 px-4 py-2.5 outline-none transition-colors focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" />
+            <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="login-error" class="w-full rounded border border-gray-300 px-4 py-2.5 outline-none transition-colors focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" />
           </div>
 
           <Button type="submit" variant="primary" class="w-full">Log in</Button>
@@ -49,8 +49,12 @@ import { company } from '../../data/site';
 <script>
   const form = document.getElementById('login-form');
   const error = document.getElementById('login-error');
+  const loginInput = document.getElementById('login') as HTMLInputElement | null;
+  const passwordInput = document.getElementById('password') as HTMLInputElement | null;
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     error?.classList.remove('hidden');
+    [loginInput, passwordInput].forEach((el) => el?.setAttribute('aria-invalid', 'true'));
+    loginInput?.focus();
   });
 </script>

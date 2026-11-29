@@ -7,16 +7,16 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
 ---
 
-<section id="quick-facts" class="bg-brand-bar py-20 md:py-28">
+<section id="quick-facts" class="border-y border-black/[0.06] bg-brand-bar py-20 md:py-28">
   <div class="mx-auto max-w-[1247px] px-6 md:px-10">
     <SectionHeading kicker="By the numbers" title="Quick Facts" />
 
-    <div class="mt-14 grid grid-cols-2 gap-6 md:grid-cols-5 md:gap-4">
+    <div class="mt-14 grid grid-cols-2 gap-5 md:grid-cols-5">
       {
         quickFacts.map((fact, i) => (
-          <div data-reveal style={`--reveal-delay:${i * 70}ms`} class="group flex flex-col items-center rounded-xl bg-white px-4 py-8 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
-            <Image src={img(fact.image)} alt="" class="h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-105" />
-            <span class="mt-4 text-sm font-semibold leading-snug text-gray-700">{fact.text}</span>
+          <div data-reveal style={`--reveal-delay:${i * 70}ms`} class="group flex flex-col items-center rounded-xl border-t-2 border-brand-yellow/0 bg-white px-4 py-6 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-[var(--shadow-card-hover)]">
+            <Image src={img(fact.image)} alt="" class="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <span class="mt-3 text-sm font-semibold leading-snug text-gray-800">{fact.text}</span>
           </div>
         ))
       }

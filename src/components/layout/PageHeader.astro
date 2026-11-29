@@ -13,7 +13,7 @@ const { kicker, title, subtitle } = Astro.props;
 
   <div class="relative mx-auto max-w-[1247px] px-6 md:px-10">
     {kicker && <span class="mb-3 block text-xs font-semibold uppercase tracking-[0.25em] text-brand-yellow">{kicker}</span>}
-    <h1 class="text-4xl font-semibold uppercase tracking-wide text-brand-blue md:text-5xl lg:text-[3.25rem]">{title}</h1>
+    <h1 class="text-4xl font-semibold uppercase tracking-[0.01em] text-brand-blue md:text-5xl lg:text-[3.25rem]">{title}</h1>
     <span class="mt-5 block h-1 w-14 rounded-full bg-brand-yellow"></span>
     {subtitle && <p class="mt-5 max-w-2xl text-lg text-gray-600">{subtitle}</p>}
   </div>

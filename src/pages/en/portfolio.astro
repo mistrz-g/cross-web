@@ -26,7 +26,7 @@ function splitTag(subtitle: string) {
                 data-reveal
                 style={`--reveal-delay:${(i % 3) * 70}ms`}
                 tabindex="0"
-                class="group relative overflow-hidden rounded-xl bg-white shadow-card outline-none transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-brand-blue"
+                class="group relative overflow-hidden rounded-xl border-t-2 border-transparent bg-white shadow-card outline-none transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-[var(--shadow-card-hover)] focus-visible:border-brand-yellow focus-visible:ring-2 focus-visible:ring-brand-blue"
               >
                 <Image src={img(`portfolio/page/${project.image}`)} alt={project.title} class="h-52 w-full object-cover" widths={[400, 700]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                 <div class="p-6 text-center">
@@ -34,8 +34,8 @@ function splitTag(subtitle: string) {
                   <p class="mt-2 text-sm text-gray-500">{project.shortText}</p>
                 </div>
 
-                {/* White reveal overlay */}
-                <div class="pointer-events-none absolute inset-0 flex flex-col overflow-y-auto bg-white p-6 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100">
+                {/* White reveal overlay — interactive & scrollable when shown */}
+                <div class="pointer-events-none absolute inset-0 flex flex-col overflow-y-auto bg-white p-6 text-left opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus:pointer-events-auto group-focus:opacity-100">
                   <h3 class="text-lg font-semibold text-brand-blue">{project.title}</h3>
                   {tag && <span class="mt-1 text-xs font-semibold uppercase tracking-wider text-brand-yellow">{tag}</span>}
                   <p class="mt-0.5 text-xs font-medium uppercase tracking-wide text-gray-500">{text}</p>
