@@ -44,7 +44,9 @@ export const navItems = [
 ];
 
 export const social = [
-  { name: 'LinkedIn', href: '#', tooltip: "It's ready. Check it!" },
-  { name: 'Twitter', href: '#', tooltip: "We're setting it up. Follow us soon!" },
-  { name: 'Facebook', href: '#', tooltip: "We're setting it up. Follow us soon!" },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/cross-custom-software/',
+    tooltip: 'CROSS on LinkedIn',
+  },
 ];

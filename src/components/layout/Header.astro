@@ -112,7 +112,7 @@ const isActive = (href: string) => {
           <a href={`mailto:${company.email}`} class="block font-medium hover:text-brand-blue-bright">email: {company.email}</a>
         </div>
         <div class="flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
-          {social.map((s) => <a href={s.href} class="transition-colors hover:text-brand-blue" title={s.tooltip}>{s.name}</a>)}
+          {social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" class="rounded transition-colors hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" title={s.tooltip}>{s.name}</a>)}
         </div>
       </div>
     </div>

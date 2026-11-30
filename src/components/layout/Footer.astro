@@ -47,7 +47,7 @@ const isActive = (href: string) => {
           <li>Hamburg, DE</li>
         </ul>
         <div class="mt-5 flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
-          {social.map((s) => <a href={s.href} class="transition-colors hover:text-brand-yellow" title={s.tooltip}>{s.name}</a>)}
+          {social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-brand-yellow" title={s.tooltip}>{s.name}</a>)}
         </div>
       </div>
     </div>
