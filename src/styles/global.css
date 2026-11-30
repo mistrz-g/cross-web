@@ -61,6 +61,18 @@ body {
   color: #1b2130;
 }
 
+/* Full-screen immersive homepage sections with scroll-snapping.
+   Enabled only on taller/larger viewports; on short or touch screens the page
+   scrolls normally so tall sections are never clipped or hard to escape. */
+[data-snap-section] {
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) and (min-height: 640px) {
+  html[data-home-snap="true"] {
+    scroll-snap-type: y proximity;
+  }
+}
+
 /* Scroll-reveal motion — toggled by the IntersectionObserver in BaseLayout. */
 @layer utilities {
   [data-reveal] {

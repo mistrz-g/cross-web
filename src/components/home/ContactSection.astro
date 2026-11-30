@@ -7,9 +7,9 @@ import Button from '../ui/Button.astro';
 const bg = img('contact-form-bg.jpg');
 ---
 
-<section id="contact" class="scroll-mt-20">
+<section id="contact" data-snap-section class="scroll-mt-20 md:flex md:min-h-[100svh] md:flex-col">
   <!-- Photo-backed header band -->
-  <div class="relative flex min-h-[42vh] items-center overflow-hidden">
+  <div class="relative flex min-h-[45vh] flex-1 items-center overflow-hidden">
     <Image src={bg} alt="" class="absolute inset-0 h-full w-full object-cover object-center" widths={[768, 1280, 1920]} sizes="100vw" />
     <div class="absolute inset-0 bg-brand-ink/70"></div>
     <div data-reveal class="relative z-10 mx-auto w-full max-w-[1247px] px-6 text-center md:px-10">

@@ -6,9 +6,9 @@ import { routes } from '../../data/site';
 import Button from '../ui/Button.astro';
 ---
 
-<section id="portfolio" class="bg-brand-ink py-20 text-white md:py-28">
+<section id="portfolio" data-snap-section class="bg-brand-ink py-14 text-white md:flex md:min-h-[100svh] md:flex-col md:justify-center md:py-16">
   <div class="mx-auto max-w-[1247px] px-6 md:px-10">
-    <div data-reveal class="mb-10 flex items-end justify-between gap-6">
+    <div data-reveal class="mb-7 flex items-end justify-between gap-6">
       <div class="flex flex-col">
         <span class="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-brand-yellow">What we did</span>
         <h2 class="text-3xl font-semibold uppercase leading-tight tracking-wide text-white md:text-4xl lg:text-[2.75rem]">Portfolio</h2>
@@ -28,25 +28,44 @@ import Button from '../ui/Button.astro';
       {
         homePortfolio.map((p, i) => (
           <article class="w-full shrink-0 snap-start" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${homePortfolio.length}: ${p.title}`}>
-            <div class="grid grid-cols-1 overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10 md:grid-cols-2">
-              <Image src={img(p.image)} alt={p.title} class="h-56 w-full object-cover md:h-full md:min-h-[520px]" widths={[600, 1000]} sizes="(max-width: 768px) 100vw, 50vw" />
-              <div class="flex flex-col p-8 md:p-10">
-                <h3 class="text-2xl font-semibold text-white md:text-3xl">{p.title}</h3>
-                <p class="mt-2 text-sm font-medium uppercase tracking-wide text-brand-yellow">{p.subtitle}</p>
-                <span class="mt-5 h-px w-16 bg-brand-yellow"></span>
-                <p class="mt-5 text-base leading-relaxed text-white/90">{p.shortText}</p>
-                <div class="mt-6 space-y-4 text-sm leading-relaxed text-white/75">
-                  <div>
-                    <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Challenge</p>
-                    <p>{p.challenge}</p>
+            <div class="grid grid-cols-1 overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10 md:h-[480px] md:grid-cols-2">
+              <Image src={img(p.image)} alt={p.title} class="h-56 w-full object-cover md:h-full" widths={[600, 1000]} sizes="(max-width: 768px) 100vw, 50vw" />
+              <div class="relative flex flex-col p-8 md:h-full md:p-10">
+                <!-- Default view: short pitch -->
+                <div data-view="default" class="flex min-h-0 flex-1 flex-col">
+                  <h3 class="text-2xl font-semibold text-white md:text-3xl">{p.title}</h3>
+                  <p class="mt-2 text-sm font-medium uppercase tracking-wide text-brand-yellow">{p.subtitle}</p>
+                  <span class="mt-5 h-px w-16 bg-brand-yellow"></span>
+                  <div class="mt-5 min-h-0 flex-1 overflow-y-auto pr-2">
+                    <p class="text-base leading-relaxed text-white/90">{p.shortText}</p>
                   </div>
-                  <div>
-                    <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Solution</p>
-                    <p>{p.solution}</p>
-                  </div>
-                  <div>
-                    <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Results</p>
-                    <p>{p.results}</p>
+                  <button data-cs-open aria-expanded="false" class="mt-5 inline-flex items-center gap-1.5 self-start rounded text-sm font-semibold uppercase tracking-wide text-brand-yellow transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
+                    Read the case study
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </button>
+                </div>
+
+                <!-- Detail view: full case study (swaps in place, scrolls within the card) -->
+                <div data-view="detail" hidden class="flex min-h-0 flex-1 flex-col">
+                  <button data-cs-back class="mb-4 inline-flex items-center gap-1.5 self-start rounded text-sm font-semibold uppercase tracking-wide text-brand-yellow transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+                    Back
+                  </button>
+                  <h3 class="text-xl font-semibold text-white md:text-2xl">{p.title}</h3>
+                  <span class="mt-4 h-px w-16 bg-brand-yellow"></span>
+                  <div class="mt-4 min-h-0 flex-1 space-y-4 overflow-y-auto pr-2 text-sm leading-relaxed text-white/75">
+                    <div>
+                      <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Challenge</p>
+                      <p>{p.challenge}</p>
+                    </div>
+                    <div>
+                      <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Solution</p>
+                      <p>{p.solution}</p>
+                    </div>
+                    <div>
+                      <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Results</p>
+                      <p>{p.results}</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -57,7 +76,7 @@ import Button from '../ui/Button.astro';
     </div>
 
     <!-- Dots -->
-    <div class="mt-6 flex items-center justify-center gap-1">
+    <div class="mt-5 flex items-center justify-center gap-1">
       {
         homePortfolio.map((_, i) => (
           <button data-dot={i} aria-label={`Go to project ${i + 1}`} class="flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
@@ -67,7 +86,7 @@ import Button from '../ui/Button.astro';
       }
     </div>
 
-    <div data-reveal class="mt-10 text-center">
+    <div data-reveal class="mt-7 text-center">
       <Button href={routes.portfolio} variant="primary">see our portfolio</Button>
     </div>
   </div>
@@ -109,5 +128,43 @@ import Button from '../ui/Button.astro';
     track.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
     window.addEventListener('resize', update);
     update();
+
+    // Per-card case-study swap: detail view replaces the pitch in place (card
+    // height is fixed, so it never grows), with a Back button to return.
+    slides.forEach((slide) => {
+      const def = slide.querySelector('[data-view="default"]') as HTMLElement | null;
+      const det = slide.querySelector('[data-view="detail"]') as HTMLElement | null;
+      const openBtn = slide.querySelector('[data-cs-open]') as HTMLElement | null;
+      const backBtn = slide.querySelector('[data-cs-back]') as HTMLElement | null;
+      if (!def || !det) return;
+      const showDetail = (on: boolean) => {
+        def.hidden = on;
+        det.hidden = !on;
+        openBtn?.setAttribute('aria-expanded', String(on));
+      };
+      openBtn?.addEventListener('click', () => {
+        showDetail(true);
+        backBtn?.focus();
+      });
+      backBtn?.addEventListener('click', () => {
+        showDetail(false);
+        openBtn?.focus();
+      });
+      // Expose a reset so sliding away collapses any open case study.
+      (slide as any)._resetCase = () => showDetail(false);
+    });
+
+    let lastIndex = activeIndex();
+    track.addEventListener(
+      'scroll',
+      () => {
+        const i = activeIndex();
+        if (i !== lastIndex) {
+          lastIndex = i;
+          slides.forEach((s) => (s as any)._resetCase && (s as any)._resetCase());
+        }
+      },
+      { passive: true },
+    );
   });
 </script>

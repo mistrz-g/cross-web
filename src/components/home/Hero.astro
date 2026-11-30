@@ -7,7 +7,7 @@ import Button from '../ui/Button.astro';
 const bg = img('banners/banner_0.jpg');
 ---
 
-<section id="hero" class="relative flex min-h-[100svh] items-center overflow-hidden">
+<section id="hero" data-snap-section class="relative flex min-h-[100svh] items-center overflow-hidden">
   <Image src={bg} alt="" class="absolute inset-0 h-full w-full object-cover object-center" loading="eager" widths={[768, 1280, 1920]} sizes="100vw" />
   <!-- Brand-tinted gradient: darker on the left where the text sits -->
   <div class="absolute inset-0 bg-gradient-to-r from-brand-ink/80 via-brand-ink/45 to-transparent"></div>
