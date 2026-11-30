@@ -28,46 +28,17 @@ import Button from '../ui/Button.astro';
       {
         homePortfolio.map((p, i) => (
           <article class="w-full shrink-0 snap-start" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${homePortfolio.length}: ${p.title}`}>
-            <div class="grid grid-cols-1 overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10 md:h-[480px] md:grid-cols-2">
+            <div class="grid grid-cols-1 overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10 md:h-[460px] md:grid-cols-2">
               <Image src={img(p.image)} alt={p.title} class="h-56 w-full object-cover md:h-full" widths={[600, 1000]} sizes="(max-width: 768px) 100vw, 50vw" />
-              <div class="relative flex flex-col p-8 md:h-full md:p-10">
-                <!-- Default view: short pitch -->
-                <div data-view="default" class="flex min-h-0 flex-1 flex-col">
-                  <h3 class="text-2xl font-semibold text-white md:text-3xl">{p.title}</h3>
-                  <p class="mt-2 text-sm font-medium uppercase tracking-wide text-brand-yellow">{p.subtitle}</p>
-                  <span class="mt-5 h-px w-16 bg-brand-yellow"></span>
-                  <div class="mt-5 min-h-0 flex-1 overflow-y-auto pr-2">
-                    <p class="text-base leading-relaxed text-white/90">{p.shortText}</p>
-                  </div>
-                  <button data-cs-open aria-expanded="false" class="mt-5 inline-flex items-center gap-1.5 self-start rounded text-sm font-semibold uppercase tracking-wide text-brand-yellow transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
-                    Read the case study
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                  </button>
-                </div>
-
-                <!-- Detail view: full case study (swaps in place, scrolls within the card) -->
-                <div data-view="detail" hidden class="flex min-h-0 flex-1 flex-col">
-                  <button data-cs-back class="mb-4 inline-flex items-center gap-1.5 self-start rounded text-sm font-semibold uppercase tracking-wide text-brand-yellow transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
-                    Back
-                  </button>
-                  <h3 class="text-xl font-semibold text-white md:text-2xl">{p.title}</h3>
-                  <span class="mt-4 h-px w-16 bg-brand-yellow"></span>
-                  <div class="mt-4 min-h-0 flex-1 space-y-4 overflow-y-auto pr-2 text-sm leading-relaxed text-white/75">
-                    <div>
-                      <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Challenge</p>
-                      <p>{p.challenge}</p>
-                    </div>
-                    <div>
-                      <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Solution</p>
-                      <p>{p.solution}</p>
-                    </div>
-                    <div>
-                      <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-blue-bright">Results</p>
-                      <p>{p.results}</p>
-                    </div>
-                  </div>
-                </div>
+              <div class="flex flex-col p-8 md:h-full md:justify-center md:p-10">
+                <h3 class="text-2xl font-semibold text-white md:text-3xl">{p.title}</h3>
+                <p class="mt-2 text-sm font-medium uppercase tracking-wide text-brand-yellow">{p.subtitle}</p>
+                <span class="mt-5 h-px w-16 bg-brand-yellow"></span>
+                <p class="mt-5 text-base leading-relaxed text-white/90">{p.shortText}</p>
+                <button data-cs-open data-index={i} aria-haspopup="dialog" class="mt-6 inline-flex items-center gap-1.5 self-start rounded text-sm font-semibold uppercase tracking-wide text-brand-yellow transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
+                  Read the case study
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </button>
               </div>
             </div>
           </article>
@@ -88,6 +59,43 @@ import Button from '../ui/Button.astro';
 
     <div data-reveal class="mt-7 text-center">
       <Button href={routes.portfolio} variant="primary">see our portfolio</Button>
+    </div>
+  </div>
+
+  <!-- Case-study modal: full detail, comfortably readable, independent of the card -->
+  <div id="cs-modal" hidden class="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Project case study">
+    <div data-cs-overlay class="absolute inset-0 bg-brand-ink/80 backdrop-blur-sm"></div>
+    <div class="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border-t-4 border-brand-yellow bg-white shadow-2xl">
+      <button data-cs-close aria-label="Close case study" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div class="overflow-y-auto px-7 py-8 md:px-10 md:py-10">
+        {
+          homePortfolio.map((p, i) => (
+            <article data-cs-panel={i} hidden>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">Case study</p>
+              <h3 class="mt-2 text-2xl font-bold text-brand-blue md:text-3xl">{p.title}</h3>
+              <p class="mt-1 text-sm font-medium uppercase tracking-wide text-gray-500">{p.subtitle}</p>
+              <span class="mt-5 block h-1 w-14 rounded-full bg-brand-yellow"></span>
+              <p class="mt-6 leading-relaxed text-gray-700">{p.shortText}</p>
+              <div class="mt-8 space-y-6">
+                <div>
+                  <h4 class="text-sm font-bold uppercase tracking-wider text-brand-blue">Challenge</h4>
+                  <p class="mt-1.5 leading-relaxed text-gray-600">{p.challenge}</p>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold uppercase tracking-wider text-brand-blue">Solution</h4>
+                  <p class="mt-1.5 leading-relaxed text-gray-600">{p.solution}</p>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold uppercase tracking-wider text-brand-blue">Results</h4>
+                  <p class="mt-1.5 leading-relaxed text-gray-600">{p.results}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -128,43 +136,57 @@ import Button from '../ui/Button.astro';
     track.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
     window.addEventListener('resize', update);
     update();
-
-    // Per-card case-study swap: detail view replaces the pitch in place (card
-    // height is fixed, so it never grows), with a Back button to return.
-    slides.forEach((slide) => {
-      const def = slide.querySelector('[data-view="default"]') as HTMLElement | null;
-      const det = slide.querySelector('[data-view="detail"]') as HTMLElement | null;
-      const openBtn = slide.querySelector('[data-cs-open]') as HTMLElement | null;
-      const backBtn = slide.querySelector('[data-cs-back]') as HTMLElement | null;
-      if (!def || !det) return;
-      const showDetail = (on: boolean) => {
-        def.hidden = on;
-        det.hidden = !on;
-        openBtn?.setAttribute('aria-expanded', String(on));
-      };
-      openBtn?.addEventListener('click', () => {
-        showDetail(true);
-        backBtn?.focus();
-      });
-      backBtn?.addEventListener('click', () => {
-        showDetail(false);
-        openBtn?.focus();
-      });
-      // Expose a reset so sliding away collapses any open case study.
-      (slide as any)._resetCase = () => showDetail(false);
-    });
-
-    let lastIndex = activeIndex();
-    track.addEventListener(
-      'scroll',
-      () => {
-        const i = activeIndex();
-        if (i !== lastIndex) {
-          lastIndex = i;
-          slides.forEach((s) => (s as any)._resetCase && (s as any)._resetCase());
-        }
-      },
-      { passive: true },
-    );
   });
+
+  // Case-study modal: opens the full detail (Challenge / Solution / Results) in a
+  // comfortably readable dialog, so the card itself can stay one screen.
+  const modal = document.getElementById('cs-modal');
+  if (modal) {
+    const panels = Array.from(modal.querySelectorAll('[data-cs-panel]')) as HTMLElement[];
+    const closeBtn = modal.querySelector('[data-cs-close]') as HTMLElement | null;
+    const overlay = modal.querySelector('[data-cs-overlay]') as HTMLElement | null;
+    const scroller = modal.querySelector('.overflow-y-auto') as HTMLElement | null;
+    let lastFocused: HTMLElement | null = null;
+
+    const open = (index: number) => {
+      panels.forEach((p, i) => (p.hidden = i !== index));
+      lastFocused = document.activeElement as HTMLElement;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (scroller) scroller.scrollTop = 0;
+      requestAnimationFrame(() => closeBtn?.focus());
+    };
+    const close = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+    };
+
+    document.querySelectorAll('[data-cs-open]').forEach((btn) =>
+      btn.addEventListener('click', () => open(Number((btn as HTMLElement).dataset.index || '0'))),
+    );
+    closeBtn?.addEventListener('click', close);
+    overlay?.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'Tab') {
+        const f = Array.from(modal.querySelectorAll<HTMLElement>('a[href],button:not([disabled])')).filter(
+          (el) => el.offsetParent !== null,
+        );
+        if (!f.length) return;
+        const first = f[0];
+        const last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 </script>
