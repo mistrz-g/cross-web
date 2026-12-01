@@ -134,6 +134,11 @@ const isActive = (href: string) => {
     opacity: 1;
     transform: none;
   }
+  /* Instant close (on link click) — no transition to stutter against navigation. */
+  #overlay-menu.no-anim,
+  #overlay-menu.no-anim .menu-item {
+    transition: none !important;
+  }
   @media (prefers-reduced-motion: reduce) {
     #overlay-menu,
     #overlay-menu .menu-item {
@@ -178,9 +183,17 @@ const isActive = (href: string) => {
     }
   };
 
+  // Clicking a link navigates (or scrolls to an anchor); closing with the full
+  // open/close animation at the same time looks stuttery, so close instantly.
+  const closeInstant = () => {
+    menu?.classList.add('no-anim');
+    toggleMenu(false);
+    requestAnimationFrame(() => menu?.classList.remove('no-anim'));
+  };
+
   openBtn?.addEventListener('click', () => toggleMenu(true));
   closeBtn?.addEventListener('click', () => toggleMenu(false));
-  menu?.querySelectorAll('[data-menu-link]').forEach((l) => l.addEventListener('click', () => toggleMenu(false)));
+  menu?.querySelectorAll('[data-menu-link]').forEach((l) => l.addEventListener('click', () => closeInstant()));
 
   document.addEventListener('keydown', (e) => {
     if (!menu?.classList.contains('is-open')) return;
