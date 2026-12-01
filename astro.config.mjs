@@ -9,7 +9,7 @@ export default defineConfig({
   site: 'https://crossbm.com',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'pl'],
     routing: { prefixDefaultLocale: true },
   },
   redirects: {

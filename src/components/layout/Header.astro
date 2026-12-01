@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { navItems, social, company, routes } from '../../data/site';
+import { getContent, routes, navHref, asLocale, switchLocalePath, LOCALES, LANG_LABELS, SOCIAL } from '../../i18n';
 import { img } from '../../lib/images';
 
 interface Props {
@@ -9,9 +9,23 @@ interface Props {
 const { variant = 'inner' } = Astro.props;
 const isHome = variant === 'home';
 
+const lang = asLocale(Astro.currentLocale);
+const t = getContent(lang);
+const company = t.company;
+const navItems = t.nav;
+const ui = t.ui;
+const r = routes(lang);
+
 const logoWhite = img('logo_white.png');
 const logoBlue = img('logo_blue.png');
 const menuImage = img('menu-image.jpg');
+
+const langLinks = LOCALES.map((l) => ({
+  code: l,
+  label: LANG_LABELS[l],
+  href: switchLocalePath(Astro.url.pathname, l),
+  active: l === lang,
+}));
 
 // Mark the current page in the overlay nav.
 const current = Astro.url.pathname.replace(/\/+$/, '') + '/';
@@ -33,7 +47,7 @@ const isActive = (href: string) => {
 >
   <div class="mx-auto flex max-w-[1247px] items-center justify-between px-5 py-4 transition-all duration-300 group-data-[scrolled=true]/hdr:py-3 md:px-8">
     <!-- Hamburger (left) -->
-    <button id="menu-open" type="button" aria-label="Open menu" aria-controls="overlay-menu" aria-expanded="false" class="-m-2 flex flex-col gap-1.5 rounded p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue">
+    <button id="menu-open" type="button" aria-label={ui.openMenu} aria-controls="overlay-menu" aria-expanded="false" class="-m-2 flex flex-col gap-1.5 rounded p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue">
       {
         [0, 1, 2].map(() => (
           <span
@@ -50,69 +64,103 @@ const isActive = (href: string) => {
     {
       !isHome && (
         <span class="hidden text-xs font-semibold uppercase tracking-[0.2em] text-brand-gray lg:block">
-          Custom software since 1988
+          {ui.headerTagline}
         </span>
       )
     }
 
-    <!-- Logo (right) -->
-    <a href={routes.home} class="relative block h-8 w-[118px] shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue md:h-9" aria-label={`${company.shortName} — home`}>
-      {
-        isHome && (
-          <Image src={logoWhite} alt={company.shortName} class="absolute inset-0 h-full w-auto object-contain transition-opacity duration-300 group-data-[scrolled=true]/hdr:opacity-0" loading="eager" />
-        )
-      }
-      <Image
-        src={logoBlue}
-        alt={company.shortName}
-        class:list={['absolute inset-0 h-full w-auto object-contain transition-opacity duration-300', isHome ? 'opacity-0 group-data-[scrolled=true]/hdr:opacity-100' : 'opacity-100']}
-        loading="eager"
-      />
-    </a>
+    <div class="flex items-center gap-4 md:gap-5">
+      <!-- Language switcher -->
+      <div class="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide">
+        {
+          langLinks.map((l, i) => (
+            <>
+              {i > 0 && <span class:list={[isHome ? 'text-white/40 group-data-[scrolled=true]/hdr:text-gray-300' : 'text-gray-300']}>/</span>}
+              <a
+                href={l.href}
+                aria-current={l.active ? 'true' : undefined}
+                hreflang={l.code}
+                class:list={[
+                  'rounded px-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue',
+                  l.active
+                    ? isHome
+                      ? 'text-brand-yellow'
+                      : 'text-brand-blue'
+                    : isHome
+                      ? 'text-white/70 hover:text-white group-data-[scrolled=true]/hdr:text-gray-400 group-data-[scrolled=true]/hdr:hover:text-brand-blue'
+                      : 'text-gray-400 hover:text-brand-blue',
+                ]}
+              >
+                {l.label}
+              </a>
+            </>
+          ))
+        }
+      </div>
+
+      <!-- Logo (right) -->
+      <a href={r.home} class="relative block h-8 w-[118px] shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue md:h-9" aria-label={`${company.shortName} — ${ui.homeAria}`}>
+        {
+          isHome && (
+            <Image src={logoWhite} alt={company.shortName} class="absolute inset-0 h-full w-auto object-contain transition-opacity duration-300 group-data-[scrolled=true]/hdr:opacity-0" loading="eager" />
+          )
+        }
+        <Image
+          src={logoBlue}
+          alt={company.shortName}
+          class:list={['absolute inset-0 h-full w-auto object-contain transition-opacity duration-300', isHome ? 'opacity-0 group-data-[scrolled=true]/hdr:opacity-100' : 'opacity-100']}
+          loading="eager"
+        />
+      </a>
+    </div>
   </div>
 </header>
 
 <!-- Full-screen overlay menu -->
 <div id="overlay-menu" tabindex="-1" class="invisible fixed inset-0 z-[60] overflow-y-auto bg-white opacity-0 transition-all duration-300 ease-out focus:outline-none" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Main menu">
-  <button id="menu-close" type="button" aria-label="Close menu" class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full text-brand-blue transition-transform hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue md:right-8 md:top-8">
+  <button id="menu-close" type="button" aria-label={ui.closeMenu} class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full text-brand-blue transition-transform hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue md:right-8 md:top-8">
     <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
 
   <div class="mx-auto flex min-h-full max-w-[1247px] flex-col gap-10 px-6 py-20 md:flex-row md:items-center md:gap-16 md:px-10 md:py-24">
     <div class="hidden shrink-0 md:block md:basis-[38%]">
-      <p class="text-2xl font-medium uppercase tracking-wide text-brand-blue">custom</p>
-      <p class="text-5xl font-bold uppercase leading-none tracking-tight text-brand-blue">software</p>
+      <p class="text-2xl font-medium uppercase tracking-wide text-brand-blue">{ui.menuPanelLine1}</p>
+      <p class="text-5xl font-bold uppercase leading-none tracking-tight text-brand-blue">{ui.menuPanelLine2}</p>
       <Image src={menuImage} alt="" class="mt-6 w-full max-w-[220px] object-contain" />
     </div>
 
     <div class="flex w-full flex-col gap-10">
       <nav class="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2" aria-label="Main">
         {
-          navItems.map((item, i) => (
-            <a
-              href={item.href}
-              data-menu-link
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              style={`--reveal-delay:${i * 45}ms`}
-              class:list={[
-                'menu-item group/mi flex flex-col rounded border-b pb-3 transition-all hover:border-brand-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue',
-                isActive(item.href) ? 'border-brand-yellow' : 'border-transparent',
-              ]}
-            >
-              <span class:list={['text-2xl font-medium uppercase tracking-wide transition-colors group-hover/mi:text-brand-blue md:text-[1.7rem]', isActive(item.href) ? 'text-brand-blue' : 'text-gray-900']}>{item.title}</span>
-              <span class="text-sm font-light text-brand-gray">{item.subtitle}</span>
-            </a>
-          ))
+          navItems.map((item, i) => {
+            const href = navHref(lang, item.key);
+            const active = isActive(href);
+            return (
+              <a
+                href={href}
+                data-menu-link
+                aria-current={active ? 'page' : undefined}
+                style={`--reveal-delay:${i * 45}ms`}
+                class:list={[
+                  'menu-item group/mi flex flex-col rounded border-b pb-3 transition-all hover:border-brand-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue',
+                  active ? 'border-brand-yellow' : 'border-transparent',
+                ]}
+              >
+                <span class:list={['text-2xl font-medium uppercase tracking-wide transition-colors group-hover/mi:text-brand-blue md:text-[1.7rem]', active ? 'text-brand-blue' : 'text-gray-900']}>{item.title}</span>
+                <span class="text-sm font-light text-brand-gray">{item.subtitle}</span>
+              </a>
+            );
+          })
         }
       </nav>
 
       <div class="flex flex-col gap-6 border-t border-gray-100 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <div class="space-y-1 text-brand-blue">
-          <a href={`tel:${company.phoneLink}`} class="block font-medium hover:text-brand-blue-bright">phone: {company.phoneDisplay}</a>
-          <a href={`mailto:${company.email}`} class="block font-medium hover:text-brand-blue-bright">email: {company.email}</a>
+          <a href={`tel:${company.phoneLink}`} class="block font-medium hover:text-brand-blue-bright">{ui.phoneLabel} {company.phoneDisplay}</a>
+          <a href={`mailto:${company.email}`} class="block font-medium hover:text-brand-blue-bright">{ui.emailLabel} {company.email}</a>
         </div>
         <div class="flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
-          {social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" class="rounded transition-colors hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" title={s.tooltip}>{s.name}</a>)}
+          {SOCIAL.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" class="rounded transition-colors hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">{s.name}</a>)}
         </div>
       </div>
     </div>

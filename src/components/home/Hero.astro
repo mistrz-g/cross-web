@@ -1,9 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { img } from '../../lib/images';
-import { routes } from '../../data/site';
+import { getContent, routes, asLocale } from '../../i18n';
 import Button from '../ui/Button.astro';
 
+const lang = asLocale(Astro.currentLocale);
+const h = getContent(lang).home.hero;
+const r = routes(lang);
 const bg = img('banners/banner_0.jpg');
 ---
 
@@ -16,14 +19,14 @@ const bg = img('banners/banner_0.jpg');
   <div class="relative z-10 mx-auto w-full max-w-[1247px] px-6 md:px-10">
     <div class="max-w-2xl">
       <h1 class="text-white">
-        <span data-enter class="block text-4xl font-medium uppercase leading-none tracking-wide sm:text-5xl md:text-6xl">no limit</span>
-        <span data-enter style="--enter-delay:90ms" class="mt-1 block text-6xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl md:text-8xl">software</span>
+        <span data-enter class="block text-4xl font-medium uppercase leading-none tracking-wide sm:text-5xl md:text-6xl">{h.line1}</span>
+        <span data-enter style="--enter-delay:90ms" class="mt-1 block text-6xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl md:text-8xl">{h.line2}</span>
       </h1>
       <p data-enter style="--enter-delay:190ms" class="mt-6 max-w-lg text-lg font-light leading-relaxed text-white/85">
-        Custom software, Big Data &amp; AI, system integration — crafted for utilities, banking and beyond since 1988.
+        {h.subhead}
       </p>
       <div data-enter style="--enter-delay:290ms" class="mt-9">
-        <Button href={`${routes.services}#custom-software`} variant="primary" class="shadow-lg shadow-black/20">explore the possibilities</Button>
+        <Button href={`${r.services}#custom-software`} variant="primary" class="shadow-lg shadow-black/20">{h.cta}</Button>
       </div>
     </div>
   </div>

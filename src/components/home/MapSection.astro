@@ -1,17 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import { img } from '../../lib/images';
-import { company } from '../../data/site';
+import { getContent, asLocale, MAP_URL } from '../../i18n';
 
+const lang = asLocale(Astro.currentLocale);
+const t = getContent(lang);
 const map = img('map.jpg');
 ---
 
-<section id="maps" aria-label="Our location" class="bg-white">
-  <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" class="group relative block focus-visible:outline-none">
-    <Image src={map} alt="CROSS locations — Warsaw, Opole and Hamburg" class="w-full object-cover" widths={[768, 1280, 1920]} sizes="100vw" />
+<section id="maps" aria-label={t.home.mapAlt} class="bg-white">
+  <a href={MAP_URL} target="_blank" rel="noopener noreferrer" class="group relative block focus-visible:outline-none">
+    <Image src={map} alt={t.home.mapAlt} class="w-full object-cover" widths={[768, 1280, 1920]} sizes="100vw" />
     <span class="pointer-events-none absolute inset-0 ring-inset ring-brand-blue transition-all group-focus-visible:ring-4"></span>
     <span class="absolute bottom-4 right-4 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-blue shadow-md transition-transform group-hover:-translate-y-0.5">
-      Open in Google Maps →
+      {t.ui.openInMaps} →
     </span>
   </a>
 </section>

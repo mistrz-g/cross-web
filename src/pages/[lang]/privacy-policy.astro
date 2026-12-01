@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/layout/PageHeader.astro';
+import { getContent, asLocale, LOCALES } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = asLocale(Astro.currentLocale);
+const p = getContent(lang).privacy;
+---
+
+<BaseLayout title={p.metaTitle} description={p.metaDesc} variant="inner">
+  <PageHeader kicker={p.kicker} title={p.title} />
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-3xl px-6 md:px-10">
+      <p class="mb-10 text-sm text-gray-400">{p.lastUpdated}</p>
+      <div class="space-y-10">
+        {
+          p.blocks.map((block) => (
+            <div data-reveal>
+              <h2 class="text-xl font-semibold text-brand-blue">{block.heading}</h2>
+              {block.body && <p class="mt-3 leading-relaxed text-gray-600">{block.body}</p>}
+              {block.bullets && (
+                <ul class="mt-3 list-disc space-y-1 pl-6 text-gray-600 marker:text-brand-yellow">
+                  {block.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {block.after && <p class="mt-3 leading-relaxed text-gray-600">{block.after}</p>}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

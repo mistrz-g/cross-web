@@ -1,9 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import { img } from '../../lib/images';
-import { company } from '../../data/site';
+import { getContent, asLocale, MAP_URL } from '../../i18n';
 import Button from '../ui/Button.astro';
 
+const lang = asLocale(Astro.currentLocale);
+const t = getContent(lang);
+const company = t.company;
+const c = t.home.contact;
+const ui = t.ui;
 const bg = img('contact-form-bg.jpg');
 ---
 
@@ -13,11 +18,11 @@ const bg = img('contact-form-bg.jpg');
     <Image src={bg} alt="" class="absolute inset-0 h-full w-full object-cover object-center" widths={[768, 1280, 1920]} sizes="100vw" />
     <div class="absolute inset-0 bg-brand-ink/70"></div>
     <div data-reveal class="relative z-10 mx-auto w-full max-w-[1247px] px-6 text-center md:px-10">
-      <span class="mb-3 block text-xs font-semibold uppercase tracking-[0.25em] text-brand-yellow">Where we are</span>
-      <h2 class="text-3xl font-semibold uppercase tracking-wide text-white md:text-4xl lg:text-[2.75rem]">Contact</h2>
-      <p class="mx-auto mt-4 max-w-xl text-white/80">Got questions? We have the answers. Get in touch today.</p>
+      <span class="mb-3 block text-xs font-semibold uppercase tracking-[0.25em] text-brand-yellow">{c.kicker}</span>
+      <h2 class="text-3xl font-semibold uppercase tracking-wide text-white md:text-4xl lg:text-[2.75rem]">{c.title}</h2>
+      <p class="mx-auto mt-4 max-w-xl text-white/80">{c.subtitle}</p>
       <div class="mt-8 flex justify-center">
-        <Button href={`mailto:${company.email}`} variant="primary">Get free quote</Button>
+        <Button href={`mailto:${company.email}`} variant="primary">{ui.getFreeQuote}</Button>
       </div>
     </div>
   </div>
@@ -26,27 +31,27 @@ const bg = img('contact-form-bg.jpg');
   <div class="bg-white py-16 md:py-20">
     <div class="mx-auto grid max-w-[1247px] grid-cols-1 gap-8 px-6 md:grid-cols-2 md:px-10">
       <div data-reveal class="flex flex-col rounded-xl border-t-2 border-brand-yellow bg-brand-bar p-8">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-blue">Headquarters</h3>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-blue">{c.hqHeading}</h3>
         <address class="mt-4 space-y-1 not-italic text-gray-700">
           <p>{company.address.street}</p>
           <p>{company.address.postalCode} {company.address.city}, {company.address.country}</p>
           <p class="pt-2 font-medium">
-            phone: <a href={`tel:${company.phoneLink}`} class="text-brand-blue hover:underline">{company.phoneDisplay}</a>
+            {ui.phoneLabel} <a href={`tel:${company.phoneLink}`} class="text-brand-blue hover:underline">{company.phoneDisplay}</a>
           </p>
           <p class="font-medium">
-            email: <a href={`mailto:${company.email}`} class="text-brand-blue hover:underline">{company.email}</a>
+            {ui.emailLabel} <a href={`mailto:${company.email}`} class="text-brand-blue hover:underline">{company.email}</a>
           </p>
         </address>
-        <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-brand-blue hover:underline">Open in Google Maps →</a>
+        <a href={MAP_URL} target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-brand-blue hover:underline">{ui.openInMaps} →</a>
       </div>
       <div data-reveal style="--reveal-delay:90ms" class="flex flex-col rounded-xl border-t-2 border-brand-yellow bg-brand-bar p-8">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-blue">Offices</h3>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-blue">{c.officesHeading}</h3>
         <ul class="mt-4 space-y-3 text-gray-700">
-          <li><span class="font-medium">Warsaw, PL</span> <span class="text-gray-500">— Headquarters &amp; delivery</span></li>
-          <li><span class="font-medium">Opole, PL</span> <span class="text-gray-500">— Engineering</span></li>
-          <li><span class="font-medium">Hamburg, DE</span> <span class="text-gray-500">— DACH &amp; client services</span></li>
+          {c.offices.map((o) => (
+            <li><span class="font-medium">{o.city}</span> <span class="text-gray-500">— {o.role}</span></li>
+          ))}
         </ul>
-        <a href={`mailto:${company.email}`} class="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-brand-blue hover:underline">Work with us →</a>
+        <a href={`mailto:${company.email}`} class="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-brand-blue hover:underline">{ui.workWithUs} →</a>
       </div>
     </div>
   </div>

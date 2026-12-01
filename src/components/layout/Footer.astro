@@ -1,8 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import { company, navItems, social, routes } from '../../data/site';
+import { getContent, routes, navHref, asLocale, SOCIAL } from '../../i18n';
 import { img } from '../../lib/images';
 
+const lang = asLocale(Astro.currentLocale);
+const t = getContent(lang);
+const company = t.company;
+const navItems = t.nav;
+const ui = t.ui;
+const offices = t.home.contact.offices;
+const r = routes(lang);
 const logoWhite = img('logo_white.png');
 
 const current = Astro.url.pathname.replace(/\/+$/, '') + '/';
@@ -17,20 +24,28 @@ const isActive = (href: string) => {
     <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div class="lg:col-span-1">
         <Image src={logoWhite} alt={company.shortName} class="h-8 w-auto object-contain" />
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-400">
-          Custom software, Big Data &amp; AI and system integration — a stable, family-run software house since 1988.
-        </p>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-400">{company.blurb}</p>
       </div>
 
-      <nav aria-label="Footer">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Navigate</h3>
+      <nav aria-label={ui.footer.navigate}>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">{ui.footer.navigate}</h3>
         <ul class="mt-4 space-y-2 text-sm">
-          {navItems.map((item) => <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class:list={['transition-colors hover:text-brand-yellow', isActive(item.href) ? 'text-brand-yellow' : 'text-gray-400']}>{item.title}</a></li>)}
+          {
+            navItems.map((item) => {
+              const href = navHref(lang, item.key);
+              const active = isActive(href);
+              return (
+                <li>
+                  <a href={href} aria-current={active ? 'page' : undefined} class:list={['transition-colors hover:text-brand-yellow', active ? 'text-brand-yellow' : 'text-gray-400']}>{item.title}</a>
+                </li>
+              );
+            })
+          }
         </ul>
       </nav>
 
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Contact</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">{ui.footer.contact}</h3>
         <ul class="mt-4 space-y-2 text-sm text-gray-400">
           <li>{company.address.street}</li>
           <li>{company.address.postalCode} {company.address.city}, {company.address.country}</li>
@@ -40,14 +55,12 @@ const isActive = (href: string) => {
       </div>
 
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Offices</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">{ui.footer.offices}</h3>
         <ul class="mt-4 space-y-2 text-sm text-gray-400">
-          <li>Warsaw, PL</li>
-          <li>Opole, PL</li>
-          <li>Hamburg, DE</li>
+          {offices.map((o) => <li>{o.city}</li>)}
         </ul>
         <div class="mt-5 flex gap-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
-          {social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-brand-yellow" title={s.tooltip}>{s.name}</a>)}
+          {SOCIAL.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-brand-yellow">{s.name}</a>)}
         </div>
       </div>
     </div>
@@ -55,7 +68,7 @@ const isActive = (href: string) => {
     <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-gray-400 sm:flex-row">
       <span>{company.domainDisplay}</span>
       <span>{company.copyright}</span>
-      <a href={routes.privacy} class="transition-colors hover:text-brand-yellow">Privacy policy</a>
+      <a href={r.privacy} class="transition-colors hover:text-brand-yellow">{ui.footer.privacy}</a>
     </div>
   </div>
 </footer>

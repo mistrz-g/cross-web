@@ -59,7 +59,9 @@ domain under Domain settings. Build/publish settings are read from `netlify.toml
 
 ## Notes
 
-- Single language (English) served under `/en/`; `/` redirects to `/en/`. The i18n config
-  in `astro.config.mjs` makes adding another locale later an additive change.
+- Bilingual: English (`/en/`) and Polish (`/pl/`); `/` redirects to `/en/`. All copy lives in
+  `src/i18n/en.ts` and `src/i18n/pl.ts` (same shape, typed by `src/i18n/types.ts`); pages are
+  generated for both locales via the `src/pages/[lang]/` dynamic route. A language switcher sits
+  in the header. To add another language: add its code to `LOCALES`/config and a matching content file.
 - There is **no contact form** — contact is by email (`hello@cross.pl`) and phone.
 - The `/en/login` page is a visual front only; the client portal lives elsewhere.

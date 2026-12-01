@@ -2,11 +2,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/layout/PageHeader.astro';
 import Button from '../../components/ui/Button.astro';
-import { company } from '../../data/site';
+import { getContent, asLocale, LOCALES } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = asLocale(Astro.currentLocale);
+const t = getContent(lang);
+const l = t.login;
+const company = t.company;
+const ui = t.ui;
 ---
 
-<BaseLayout title="Log in | CROSS" description="Client area log in." variant="inner">
-  <PageHeader kicker="Work with us" title="Log in" />
+<BaseLayout title={l.metaTitle} description={l.metaDesc} variant="inner">
+  <PageHeader kicker={l.kicker} title={l.title} />
 
   <section class="bg-white py-16 md:py-20">
     <div class="mx-auto grid max-w-[1247px] grid-cols-1 gap-10 px-6 md:grid-cols-2 md:px-10 lg:gap-16">
@@ -14,32 +24,30 @@ import { company } from '../../data/site';
       <div class="order-2 md:order-1">
         <form id="login-form" class="space-y-5 rounded-xl border-t-2 border-brand-yellow bg-white p-8 shadow-card" novalidate>
           <p id="login-error" role="alert" class="hidden rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-brand-red">
-            Wrong credentials. Please contact the admin.
+            {l.error}
           </p>
 
           <div>
-            <label for="login" class="mb-1 block text-sm font-medium text-gray-700">Login</label>
+            <label for="login" class="mb-1 block text-sm font-medium text-gray-700">{l.loginLabel}</label>
             <input id="login" name="login" type="text" autocomplete="username" aria-describedby="login-error" class="w-full rounded border border-gray-300 px-4 py-2.5 outline-none transition-colors focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" />
           </div>
           <div>
-            <label for="password" class="mb-1 block text-sm font-medium text-gray-700">Password</label>
+            <label for="password" class="mb-1 block text-sm font-medium text-gray-700">{l.passwordLabel}</label>
             <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="login-error" class="w-full rounded border border-gray-300 px-4 py-2.5 outline-none transition-colors focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" />
           </div>
 
-          <Button type="submit" variant="primary" class="w-full">Log in</Button>
+          <Button type="submit" variant="primary" class="w-full">{l.submit}</Button>
         </form>
       </div>
 
       <!-- Brand / help panel -->
       <div class="order-1 flex flex-col justify-center rounded-xl bg-brand-ink p-8 text-white md:order-2 md:p-10">
-        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-yellow">Client area</span>
-        <h2 class="mt-3 text-2xl font-semibold leading-snug">Welcome back to your Cross workspace.</h2>
-        <p class="mt-4 text-sm leading-relaxed text-white/70">
-          Should you need help logging in please contact us at:
-        </p>
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-yellow">{l.panelKicker}</span>
+        <h2 class="mt-3 text-2xl font-semibold leading-snug">{l.panelHeading}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-white/70">{l.helpIntro}</p>
         <div class="mt-4 space-y-1 text-sm">
-          <p>phone: <a href={`tel:${company.phoneLink}`} class="font-medium text-brand-yellow hover:underline">{company.phoneDisplay}</a></p>
-          <p>email: <a href={`mailto:${company.email}`} class="font-medium text-brand-yellow hover:underline">{company.email}</a></p>
+          <p>{ui.phoneLabel} <a href={`tel:${company.phoneLink}`} class="font-medium text-brand-yellow hover:underline">{company.phoneDisplay}</a></p>
+          <p>{ui.emailLabel} <a href={`mailto:${company.email}`} class="font-medium text-brand-yellow hover:underline">{company.email}</a></p>
         </div>
       </div>
     </div>
