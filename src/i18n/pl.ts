@@ -53,8 +53,8 @@ export const pl: Content = {
 
   home: {
     hero: {
-      line1: 'bez granic',
-      line2: 'oprogramowanie',
+      line1: 'oprogramowanie',
+      line2: 'bez granic',
       subhead:
         'Oprogramowanie na zamówienie, Big Data i AI, integracja systemów — tworzone dla sektora utilities, bankowości i nie tylko od 1988 roku.',
       cta: 'odkryj możliwości',
