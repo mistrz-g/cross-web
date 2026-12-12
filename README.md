@@ -42,20 +42,20 @@ public/
 
 ## Deploy
 
-Recommended host: **Cloudflare Pages** (free, unlimited bandwidth). Netlify is an
-equally good runner-up.
+Hosted on **GitHub Pages** (repo `mistrz-g/cross-web`), served at **www.crossbm.com**.
+DNS stays at nazwa.pl (apex `A` records → GitHub IPs, `www` CNAME → `mistrz-g.github.io`).
+The sibling repo `mistrz-g/cross-pl-redirect` redirects `cross.pl` / `www.cross.pl` → www.crossbm.com.
 
-### Cloudflare Pages
-1. Push this repo to GitHub.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → connect the repo.
-3. Build command: `npm run build` · Output directory: `dist` · Node version: `20` (or newer).
-4. Deploy. Then add the custom domain `crossbm.com` under the project's **Custom domains**
-   tab — Cloudflare provisions SSL automatically. Point the domain's DNS/nameservers at
-   Cloudflare if not already.
+### One-command deploy
+```bash
+./deploy.sh "commit message"
+```
+This builds the site, pushes source to `origin/master`, and publishes `dist/` to the
+`gh-pages` branch (which GitHub Pages serves). Requires an authenticated `gh` CLI and
+Node 22+ (the script uses the nvm v25 path). The CDN refreshes within ~1–2 minutes.
 
-### Netlify
-`netlify.toml` is already configured. Connect the repo in Netlify, then add the custom
-domain under Domain settings. Build/publish settings are read from `netlify.toml`.
+Custom domain is configured via `public/CNAME` (= `www.crossbm.com`) and `public/.nojekyll`
+(so Astro's `_astro/` assets are served). SSL is automatic (Let's Encrypt).
 
 ## Notes
 
