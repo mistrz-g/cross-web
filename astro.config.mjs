@@ -12,9 +12,6 @@ export default defineConfig({
     locales: ['en', 'pl'],
     routing: { prefixDefaultLocale: true },
   },
-  redirects: {
-    '/': '/en/',
-  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

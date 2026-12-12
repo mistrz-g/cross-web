@@ -1,0 +1,20 @@
+---
+// Root entry point. GitHub Pages can't do a server-side 301, so redirect to the
+// default locale from the <head> (runs before the body paints) with an empty
+// body — no visible "redirecting…" flash. Meta-refresh is the no-JS fallback.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CROSS</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://www.crossbm.com/en/" />
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <script is:inline>
+      location.replace('/en/' + location.search + location.hash);
+    </script>
+  </head>
+  <body></body>
+</html>
