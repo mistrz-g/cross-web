@@ -13,7 +13,7 @@ export const en: Content = {
     phoneLink: '+48226375254',
     email: 'hello@cross.pl',
     domainDisplay: 'www.crossbm.com',
-    copyright: 'All rights reserved. Copyright Cross 2020',
+    copyright: 'All rights reserved. Copyright Cross',
     address: { street: 'Al. Jana Pawła II 11/310', postalCode: '00-828', city: 'Warsaw', country: 'Poland' },
     blurb: 'Custom software, Big Data & AI and system integration — a stable, family-run software house since 1988.',
   },

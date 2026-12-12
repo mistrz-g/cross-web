@@ -11,6 +11,7 @@ const ui = t.ui;
 const offices = t.home.contact.offices;
 const r = routes(lang);
 const logoWhite = img('logo_white.png');
+const year = new Date().getFullYear();
 
 const current = Astro.url.pathname.replace(/\/+$/, '') + '/';
 const isActive = (href: string) => {
@@ -67,7 +68,7 @@ const isActive = (href: string) => {
 
     <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-gray-400 sm:flex-row">
       <span>{company.domainDisplay}</span>
-      <span>{company.copyright}</span>
+      <span>{company.copyright} {year}</span>
       <a href={r.privacy} class="transition-colors hover:text-brand-yellow">{ui.footer.privacy}</a>
     </div>
   </div>
