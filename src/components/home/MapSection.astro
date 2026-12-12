@@ -1,19 +1,27 @@
 ---
-import { Image } from 'astro:assets';
-import { img } from '../../lib/images';
-import { getContent, asLocale, MAP_URL } from '../../i18n';
+import { getContent, asLocale, MAP_URL, MAP_EMBED_URL } from '../../i18n';
 
 const lang = asLocale(Astro.currentLocale);
 const t = getContent(lang);
-const map = img('map.jpg');
 ---
 
 <section id="maps" aria-label={t.home.mapAlt} class="bg-white">
-  <a href={MAP_URL} target="_blank" rel="noopener noreferrer" class="group relative block focus-visible:outline-none">
-    <Image src={map} alt={t.home.mapAlt} class="w-full object-cover" widths={[768, 1280, 1920]} sizes="100vw" />
-    <span class="pointer-events-none absolute inset-0 ring-inset ring-brand-blue transition-all group-focus-visible:ring-4"></span>
-    <span class="absolute bottom-4 right-4 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-blue shadow-md transition-transform group-hover:-translate-y-0.5">
+  <div class="relative">
+    <iframe
+      src={MAP_EMBED_URL}
+      title={t.home.mapAlt}
+      class="block h-[320px] w-full border-0 md:h-[420px]"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+    <a
+      href={MAP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="absolute bottom-4 right-4 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-blue shadow-md transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+    >
       {t.ui.openInMaps} →
-    </span>
-  </a>
+    </a>
+  </div>
 </section>

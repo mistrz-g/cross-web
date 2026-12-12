@@ -14,7 +14,7 @@ export const pl: Content = {
     email: 'hello@cross.pl',
     domainDisplay: 'www.crossbm.com',
     copyright: 'Wszelkie prawa zastrzeżone. Copyright Cross 2020',
-    address: { street: '15 Słomińskiego Str.', postalCode: '00-195', city: 'Warszawa', country: 'Polska' },
+    address: { street: 'Al. Jana Pawła II 11/310', postalCode: '00-828', city: 'Warszawa', country: 'Polska' },
     blurb: 'Oprogramowanie na zamówienie, Big Data i AI oraz integracja systemów — stabilny, rodzinny software house od 1988 roku.',
   },
 
@@ -171,7 +171,7 @@ export const pl: Content = {
         { city: 'Hamburg, DE', role: 'DACH i obsługa klienta' },
       ],
     },
-    mapAlt: 'Lokalizacje CROSS — Warszawa, Opole i Hamburg',
+    mapAlt: 'Siedziba CROSS — Al. Jana Pawła II 11, Warszawa',
   },
 
   about: {
